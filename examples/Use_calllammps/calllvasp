@@ -9,11 +9,13 @@ dir_path=$(dirname $1)
 # move into the job directory
 cd $dir_path
 
-# run lammps on the input file
+# run vasp on the input file
 # usage: path/to/vasp_binary
-# Recommend to put lammps_binary in the system defaulted binary folder
+# Recommend to put vasp_binary in the system defaulted binary folder
 vasp
 
 #example for mpi run
 #mpirun -np 2 vasp
+#slurm workload
+#srun --exclusive -n 2 vasp
 #Code will change the number of processors based on input.yaml

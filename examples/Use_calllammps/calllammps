@@ -18,4 +18,6 @@ lmp_serial < $input_file
 
 #example for mpi run
 #mpirun -np 2 lmp_mpi < $input_file
+#slurm workload
+#srun --exclusive -n 2 lmp_mpi < $input_file
 #Code will change the number of processors based on input.yaml
