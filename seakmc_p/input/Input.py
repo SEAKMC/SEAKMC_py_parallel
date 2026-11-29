@@ -252,7 +252,7 @@ class Settings:
         thisfeval = {"Bin": "pylammps", "Path2Bin": False, "Style": "pylammps", "nproc": "auto", "processors": False,
                      "partition": False, "Screen": False, "LogFile": False, "NSteps4Relax": 10000, "timestep": 0.002,
                      "Master_Slave4ReCal": False, "RinputOpt": False, "RinputMD0": False, "nproc4ReCal": "auto",
-                     "ImportValue4RinputOpt": False, "Keys4ImportValue4RinputOpt": [["Timestep", "time_step"]],
+                     "ImportValue4RinputOpt": False, "Keys4ImportValue4RinputOpt": [["Timestep equal", "time_step"]],
                      "OutFileHeaders": [], "Relaxation": Relaxation, "TrialDisps2Basin": TrialDisps2Basin,
                      "GPU": None}
 
@@ -690,12 +690,12 @@ class Settings:
                     "ResetVN04Preload": True, "RatioVN04Preload": 0.2}
         thisspsearch = {"Method": "dimer", "NSearch": 10, "SearchBuffer": False, "NMax4Trans": 1000, "IgnoreSteps": 4,
                         "DimerSep": 0.005, "NMax4Rot": 3, "FThres4Rot": 0.1, "FMin4Rot": 0.001,
-                        "TrialStepsize": 0.015, "MaxStepsize": 0.05,
+                        "TrialStepsize": 0.015, "MaxStepsize": 0.05, "Stepsize4negDC": 0.05, "PerpRelax4posDC": False,
                         "IgnoreStepsFine": 2, "TrialStepsizeFine": 0.003, "MaxStepsizeFine": 0.01,
                         "DRatio4Relax": 2.0, "FConv": 1e-6, "EnConv": 1e-5, "En4TransHorizon": 0.1,
                         "TransHorizon": True,
                         "CheckAng": True, "CheckAngSteps": 50, "AngCut": 2.0,
-                        "DecayStyle": "Fixed", "MinStepsize": 0.003, "DecayRate": 0.71, "DecaySteps": 20,
+                        "DecayStyle": "Fixed", "MinStepsize": 0.003, "MinStepsizeFine": 0.002, "DecayRate": 0.71, "DecaySteps": 20,
                         "Tol4Connect": 0.1, "FixTypes": False, "FixAxesStr": "ALL",
                         "ActiveOnly4SPConfig": True, "R2Dmax4SPAtom": 0.04, "DCut4SPAtom": 0.01, "DynCut4SPAtom": False,
                         "ShowIterationResults": False, "Inteval4ShowIterationResults": 1,
@@ -976,6 +976,16 @@ class Settings:
         if self.spsearch["MaxStepsize"] <= self.spsearch["TrialStepsize"]:
             logstr = "The MaxStepsize must be larger than TrialStepsize!"
             error_exit(logstr)
+        s4n = self.spsearch["Stepsize4negDC"]
+        if isinstance(s4n, bool) or not isinstance(s4n, (int, float)) or s4n <= 0:
+            logstr = "Stepsize4negDC in spsearch must be a positive float number!"
+            error_exit(logstr)
+        self.spsearch["Stepsize4negDC"] = float(s4n)
+        bprp = self.spsearch["PerpRelax4posDC"]
+        if bprp is not False and bprp is not None:
+            if isinstance(bprp, bool) or not isinstance(bprp, (int, float)) or bprp < 0:
+                logstr = "PerpRelax4posDC in spsearch must be False or a non-negative number!"
+                error_exit(logstr)
 
         if self.saddle_point["BarrierCut"] > 10.0:
             if rank_world == 0:
