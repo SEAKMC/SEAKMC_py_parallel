@@ -1,12 +1,11 @@
 import time
 
-from seakmc.input.Input import Settings
-import seakmc.process.Preprocess as preseakmc
-import seakmc.process.Process as runseakmc
-import seakmc.process.Postprocess as postseakmc
+from seakmc_p.input.Input import Settings
+import seakmc_p.process.Preprocess as preseakmc
+import seakmc_p.process.Process as runseakmc
+import seakmc_p.process.Postprocess as postseakmc
 
 def main():
-
     tic = time.time()
     inputf = "input.yaml"
     thissett = Settings.from_file(inputf)

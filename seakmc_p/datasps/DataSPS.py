@@ -367,7 +367,7 @@ def slave_data_SPS(nproc_task, thiscolor, comm_split,
                     #thisStrain = preSPS.get_AV_atom_strain(thisAV, thissett, thiscolor, comm=comm_split)
 
                     dynmatAV_l[iav] = None
-                    if SNC or CalPref:
+                    if preSPS.need_dynmatAV(thissett, thisAV, SNC, CalPref):
                         SNC, CalPref, dynmatAV_l[iav], isDynmat = preSPS.get_thisSNC4spsearch(idav, thissett, thisAV,
                                                                                               SNC, CalPref, object_dict,
                                                                                               thiscolor, istep,
@@ -583,7 +583,7 @@ def data_SPS_no_master_slave(nproc_task, start_proc, ntask_time, thiscolor, comm
 
                     #thisStrain = preSPS.get_AV_atom_strain(thisAV, thissett, thiscolor, comm=comm_split)
                     isDynmat = False
-                    if SNC or CalPref:
+                    if preSPS.need_dynmatAV(thissett, thisAV, SNC, CalPref):
                         SNC, CalPref, dynmatAV_l[iav], isDynmat = preSPS.get_thisSNC4spsearch(idav, thissett, thisAV,
                                                                                               SNC, CalPref, object_dict,
                                                                                               thiscolor, istep,
