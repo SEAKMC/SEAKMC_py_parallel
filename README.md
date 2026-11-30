@@ -148,7 +148,7 @@ Noting that SEAKMC itself does **not** provide an energy or force evaluator, the
 ### From Source
 
 ```bash
-git clone https://github.com/TaoLiang120/SEAKMC_py_parallel.git
+git clone https://github.com/SEAKMC/SEAKMC_py_parallel.git
 cd SEAKMC_py_parallel
 pip install -e .
 ```
