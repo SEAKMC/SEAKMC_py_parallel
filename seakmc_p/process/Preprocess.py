@@ -1,5 +1,7 @@
 import os
 
+import numpy as np
+
 from mpi4py import MPI
 
 import seakmc_p.general.General as mygen
@@ -141,6 +143,14 @@ def preprocess(thissett):
     out_paths = object_dict['out_paths']
     LogWriter = object_dict['LogWriter']
     force_evaluator = object_dict['force_evaluator']
+
+    # RandomSeed (system): reproducible random numbers (dimer orientations, KMC event selection);
+    # every rank gets its own stream, RandomSeed + rank
+    seed = thissett.system["RandomSeed"]
+    if seed is not None:
+        np.random.seed(seed + rank_world)
+        if rank_world == 0:
+            LogWriter.write_data(f"Random seed: {seed} (+ rank on each rank)")
 
     nproc_task = thissett.force_evaluator['nproc']
     COMM_args = mympi.get_COMM_info(nproc_task, start_proc=0)
